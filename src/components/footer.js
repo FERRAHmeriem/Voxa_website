@@ -3,21 +3,31 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="z-10 bg-[var(--background-dark-color)] text-[var(--text-light-color)] px-[42px] py-12">
-      <div className="flex items-start justify-between border-b border-gray-700 pb-10">
-        <div>
+    <footer className="z-10 bg-[var(--background-dark-color)] text-[var(--text-light-color)] px-6 md:px-20 py-12">
+      {/* Top Section */}
+      <div className="flex flex-col md:flex-row items-start justify-between border-b border-gray-700 pb-10 gap-10">
+        {/* Logo + Description */}
+        <div className="max-w-xs">
           <div className="flex items-center gap-2 mb-4">
             <div className="bg-[var(--background-light-color)] rounded-full flex items-center justify-center">
-              <Image src="/darkLogo.png" alt="Voxaa logo" width={50} height={50} />
+              <Image
+                src="/darkLogo.png"
+                alt="Voxa company logo"
+                width={50}
+                height={50}
+                className="object-contain"
+              />
             </div>
             <span className="text-2xl font-semibold">Voxa</span>
           </div>
-          <p className="text-sm text-gray-400 max-w-xs">
-            We create AI-powered voice agents that make conversations seamless and human-like.
+          <p className="text-sm text-gray-400">
+            We create AI-powered voice agents that make conversations seamless
+            and human-like.
           </p>
         </div>
 
-        <div className="flex items-start gap-20">
+        {/* Links */}
+        <div className="flex flex-wrap md:flex-nowrap items-start gap-12 md:gap-20">
           <div>
             <h4 className="font-semibold mb-4">Pages</h4>
             <ul className="space-y-2 text-sm text-gray-400">
@@ -38,34 +48,60 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Bottom Section */}
       <div className="flex flex-col md:flex-row justify-between items-center mt-8 text-sm text-gray-400 gap-6">
-        <div className="flex flex-col md:flex-row items-center gap-4">
-          <p>© {new Date().getFullYear()} Voxa</p>
-        </div>
+        <p>© {new Date().getFullYear()} Voxa. All rights reserved.</p>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center gap-4">
           <p>+213 666 66 66 66</p>
           <p>119 Sidi Bel Abbes, Algeria</p>
         </div>
 
+        {/* Social Media */}
         <div className="flex gap-3">
           <Link
-            href="www.facebook.com"
+            href="https://www.facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-[var(--background-light-color)] w-10 h-10 p-2 rounded-full hover:scale-105 transition-transform flex items-center justify-center"
           >
-            <Image src="/darkfacebook.svg" alt="Facebook" width={16} height={16} />
+            <Image
+              src="/darkfacebook.svg"
+              alt="Facebook icon"
+              width={18}
+              height={18}
+              className="object-contain"
+            />
           </Link>
+
           <Link
-            href="www.instagram.com"
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-[var(--background-light-color)] w-10 h-10 rounded-full hover:scale-105 transition-transform flex items-center justify-center"
           >
-            <Image src="/darkinsta.svg" alt="Instagram" width={20} height={20} />
+            <Image
+              src="/darkinsta.svg"
+              alt="Instagram icon"
+              width={20}
+              height={20}
+              className="object-contain"
+            />
           </Link>
+
           <Link
-            href="www.linkedin.com"
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-[var(--background-light-color)] w-10 h-10 p-2 rounded-full hover:scale-105 transition-transform flex items-center justify-center"
           >
-            <Image src="/darklinkedin.svg" alt="LinkedIn" width={22} height={22} />
+            <Image
+              src="/darklinkedin.svg"
+              alt="LinkedIn icon"
+              width={22}
+              height={22}
+              className="object-contain"
+            />
           </Link>
         </div>
       </div>
